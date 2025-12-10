@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria Interativa</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #5a3e2b; /* marrom */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 420px;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+
+            /* ANIMAÇÃO */
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .fade-out { opacity: 0; }
+        .fade-in { opacity: 1; }
+
+        .caption {
+            margin-top: 15px;
+            font-size: 18px;
+            text-align: center;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="photo" src="foto1.png" onclick="nextPhoto()">
+        <div class="caption" id="caption">He always felt like no one truly loved him</div>
+    </div>
+
+    <script>
+        const photos = [
+            {
+                src: "foto1.png",
+                caption: "He always felt like no one truly loved him"
+            },
+            {
+                src: "foto2.png",
+                caption: "But then, a sweet girl came into his life, like an unexpected blessing"
+            },
+            {
+                src: "foto3.png",
+                caption: "From that moment, his world changed in the most beautiful way"
+            },
+            {
+                src: "foto4.png",
+                caption: "Together they began a love story that finally made him feel complete"
+            }
+        ];
+
+        let current = 0;
+        const img = document.getElementById("photo");
+        const caption = document.getElementById("caption");
+
+        function nextPhoto() {
+            img.classList.add("fade-out");
+
+            setTimeout(() => {
+                current = (current + 1) % photos.length;
+                img.src = photos[current].src;
+                caption.innerText = photos[current].caption;
+
+                img.classList.remove("fade-out");
+                img.classList.add("fade-in");
+
+                setTimeout(() => {
+                    img.classList.remove("fade-in");
+                }, 500);
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>

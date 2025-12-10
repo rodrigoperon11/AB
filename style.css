@@ -1,0 +1,52 @@
+/* Fundo Marrom Claro */
+body {
+    background-color: #f0f0e8; /* Marrom de leve (off-white com um toque de bege) */
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    cursor: pointer; /* Indica que a tela é clicável */
+}
+
+/* Contêiner Principal da Imagem e Legenda */
+#image-container {
+    max-width: 80vw; /* Ocupa no máximo 80% da largura da viewport */
+    max-height: 80vh; /* Ocupa no máximo 80% da altura da viewport */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    background-color: white;
+}
+
+/* Estilo da Imagem e a Magia da Transição */
+#story-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 70vh; /* Limita a altura da imagem dentro do contêiner */
+    object-fit: contain; /* Garante que a imagem se ajuste sem ser cortada */
+    
+    /* A Transição Suave */
+    /* Aplica a transição para a opacidade e transform (caso você adicione efeitos) */
+    transition: opacity 0.8s ease-in-out; 
+}
+
+/* Estilo da Legenda */
+#image-caption {
+    padding: 15px 10px;
+    font-size: 1.2em;
+    color: #333;
+    /* Também aplica a transição para a legenda para que ela mude suavemente */
+    transition: opacity 0.5s ease-in-out; 
+}
+
+/* Classe de Transição (será adicionada/removida pelo JavaScript) */
+.fade-out {
+    opacity: 0;
+}
+.fade-in {
+    opacity: 1;
+}
